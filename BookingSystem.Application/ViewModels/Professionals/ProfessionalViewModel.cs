@@ -1,0 +1,3 @@
+namespace BookingSystem.Application.ViewModels.Professionals;
+public class ProfessionalViewModel { public int Id { get; set; } public string Name { get; set; } = string.Empty; public string Email { get; set; } = string.Empty; public string Phone { get; set; } = string.Empty; public string Color { get; set; } = string.Empty; public bool IsActive { get; set; } public List<ScheduleViewModel> Schedules { get; set; } = []; }
+public class ScheduleViewModel { public DayOfWeek DayOfWeek { get; set; } public TimeOnly StartTime { get; set; } public TimeOnly EndTime { get; set; } public bool IsWorking { get; set; } }

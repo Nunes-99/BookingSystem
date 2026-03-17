@@ -1,0 +1,17 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+appsettings.*.json
+!appsettings.json
+
+## Node
+node_modules/
+dist/
+.angular/
+
+## IDE
+.idea/
+*.swp

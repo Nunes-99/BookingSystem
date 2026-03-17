@@ -1,0 +1,9 @@
+@use '@angular/material' as mat;
+@include mat.core();
+$client-primary: mat.define-palette(mat.$green-palette, 900);
+$client-accent: mat.define-palette(mat.$light-green-palette, A700);
+$client-warn: mat.define-palette(mat.$red-palette);
+$client-theme: mat.define-light-theme((color:(primary:$client-primary,accent:$client-accent,warn:$client-warn),typography:mat.define-typography-config(),density:0));
+@include mat.all-component-themes($client-theme);
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; background: #F0FDF4; }
