@@ -7,4 +7,6 @@ public interface IAppointmentOperation
 {
     Task<List<AppointmentDTO>> GetAll(DateTime? date, int? professionalId, AppointmentStatus? status);
     Task<List<AppointmentDTO>> GetToday();
+    Task<List<AppointmentDTO>> GetByClientId(int clientId);
+    Task<List<AppointmentDTO>> GetForExport(DateTime? startDate, DateTime? endDate, int? professionalId, AppointmentStatus? status);
 }

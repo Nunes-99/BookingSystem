@@ -1,6 +1,7 @@
 using BookingSystem.API.Extensions;
 using BookingSystem.API.Hubs;
 using BookingSystem.API.Middlewares;
+using BookingSystem.Core.Entities.Users;
 using BookingSystem.Infrastructure.Database.Context;
 using Microsoft.EntityFrameworkCore;
 
@@ -22,11 +23,14 @@ builder.Services.AddCors(options =>
 });
 
 builder.Services.AddProjectServices(builder.Configuration);
+builder.Services.AddJwtAuthentication(builder.Configuration);
 
 var app = builder.Build();
 app.UseMiddleware<ErrorHandlingMiddleware>();
 if (app.Environment.IsDevelopment()) { app.UseSwagger(); app.UseSwaggerUI(); }
 app.UseCors();
+app.UseAuthentication();
+app.UseAuthorization();
 app.MapControllers();
 app.MapHub<AppointmentHub>("/hubs/appointments");
 
@@ -34,6 +38,15 @@ using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
     db.Database.Migrate();
+
+    if (!await db.Users.AnyAsync())
+    {
+        var passwordHash = BCrypt.Net.BCrypt.HashPassword("Admin@123");
+        var adminUser = new User("Admin", "admin@demo.com", passwordHash);
+        db.Users.Add(adminUser);
+        await db.SaveChangesAsync();
+    }
+
     await SeedData.Initialize(db);
 }
 

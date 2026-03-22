@@ -28,6 +28,8 @@ public class ServiceItem
         Validar();
     }
 
+    public void Deactivate() => IsActive = false;
+
     private void Validar()
     {
         if (DurationMinutes < 15 || DurationMinutes > 480)

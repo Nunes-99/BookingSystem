@@ -14,7 +14,7 @@ public class ClientOperation : IClientOperation
         if (!string.IsNullOrWhiteSpace(search)) where += " AND (Name LIKE @search OR Email LIKE @search)";
         var count = await _s.Connection.ExecuteScalarAsync<int>($"SELECT COUNT(*) FROM Clients {where}", new { search = $"%{search}%" }, _s.Transaction);
         var totalPages = (int)Math.Ceiling((double)count / pageSize);
-        var sql = $"SELECT Id, Name, Email, Phone, IsActive FROM Clients {where} ORDER BY Name OFFSET @offset ROWS FETCH NEXT @pageSize ROWS ONLY";
+        var sql = $"SELECT Id, Name, Email, Phone, IsActive FROM Clients {where} ORDER BY Name LIMIT @pageSize OFFSET @offset";
         var items = await _s.Connection.QueryAsync<ClientDTO>(sql, new { search = $"%{search}%", offset = (page-1)*pageSize, pageSize }, _s.Transaction);
         return new PagedResultDTO<ClientDTO> { Items = items.ToList(), TotalCount = count, CurrentPage = page, TotalPages = totalPages };
     }

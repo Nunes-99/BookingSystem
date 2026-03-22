@@ -37,4 +37,22 @@ public class Appointment
         }
         Status = newStatus;
     }
+
+    public void Reschedule(DateTime newStartDateTime, int durationMinutes, int? newProfessionalId, string? newNotes)
+    {
+        if (Status == AppointmentStatus.Completed || Status == AppointmentStatus.Cancelled)
+            throw new DomainException("Não é possível reagendar um agendamento concluído ou cancelado.");
+        StartDateTime = newStartDateTime;
+        EndDateTime = newStartDateTime.AddMinutes(durationMinutes);
+        if (newProfessionalId.HasValue)
+            ProfessionalId = newProfessionalId.Value;
+        if (newNotes != null)
+            Notes = newNotes;
+    }
+
+    public void ValidateCanDelete()
+    {
+        if (Status == AppointmentStatus.InProgress || Status == AppointmentStatus.Completed)
+            throw new DomainException("Não é possível excluir um agendamento em andamento ou concluído.");
+    }
 }

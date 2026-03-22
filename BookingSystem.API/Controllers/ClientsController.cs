@@ -1,8 +1,11 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using BookingSystem.Application.InputModels.Clients;
+using BookingSystem.Application.Interfaces.UseCases.Appointments;
 using BookingSystem.Application.Interfaces.UseCases.Clients;
 
 namespace BookingSystem.API.Controllers;
+[Authorize]
 [ApiController, Route("api/[controller]")]
 public class ClientsController : ControllerBase
 {
@@ -23,4 +26,7 @@ public class ClientsController : ControllerBase
     [HttpDelete("{id}")]
     public async Task<IActionResult> Delete(int id, [FromServices] IExcluirClientUseCase useCase)
     { await useCase.Execute(id); return NoContent(); }
+
+    [HttpGet("{id}/appointments")]
+    public async Task<IActionResult> GetAppointments(int id, [FromServices] IConsultarAppointmentsByClientUseCase useCase) => Ok(await useCase.Execute(id));
 }

@@ -9,4 +9,5 @@ public interface IAppointmentRepository
     void Create(Appointment appointment);
     void Update(Appointment appointment);
     Task<List<Appointment>> GetByDateAndProfessional(int professionalId, DateOnly date, AppointmentStatus[] excludeStatuses);
+    void Delete(Appointment appointment);
 }

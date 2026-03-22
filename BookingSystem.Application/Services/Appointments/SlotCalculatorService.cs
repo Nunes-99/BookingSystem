@@ -16,7 +16,7 @@ public class SlotCalculatorService : ISlotCalculatorService
         var schedule = await _profOperation.GetSchedule(professionalId, date.DayOfWeek);
         if (schedule == null || !schedule.IsWorking) return [];
 
-        var booked = await _apptRepo.GetByDateAndProfessional(professionalId, date, [AppointmentStatus.Cancelled]);
+        var booked = await _apptRepo.GetByDateAndProfessional(professionalId, date, [AppointmentStatus.Cancelled, AppointmentStatus.Completed]);
 
         var slots = new List<TimeSlotViewModel>();
         var current = schedule.StartTime;

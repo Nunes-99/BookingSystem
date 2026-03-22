@@ -1,6 +1,7 @@
 using System.Net;
 using System.Text.Json;
 using BookingSystem.Core.Exceptions;
+using Microsoft.EntityFrameworkCore;
 
 namespace BookingSystem.API.Middlewares;
 public class ErrorHandlingMiddleware
@@ -10,7 +11,7 @@ public class ErrorHandlingMiddleware
     public async Task InvokeAsync(HttpContext context)
     {
         try { await _next(context); }
-        catch (Exception ex) { await HandleExceptionAsync(context, ex); }
+        catch (Exception ex) { Console.WriteLine($"[ERROR] {ex.GetType().Name}: {ex.Message}\n{ex.StackTrace}"); await HandleExceptionAsync(context, ex); }
     }
     private static async Task HandleExceptionAsync(HttpContext context, Exception exception)
     {
@@ -18,6 +19,9 @@ public class ErrorHandlingMiddleware
         {
             DomainException e => (HttpStatusCode.BadRequest, e.Message),
             NotFoundException e => (HttpStatusCode.NotFound, e.Message),
+            UnauthorizedAccessException e => (HttpStatusCode.Unauthorized, e.Message),
+            ArgumentException e => (HttpStatusCode.BadRequest, e.Message),
+            DbUpdateException e => (HttpStatusCode.Conflict, "Violação de restrição de dados. Verifique se não há duplicidade."),
             _ => (HttpStatusCode.InternalServerError, "Ocorreu um erro interno.")
         };
         context.Response.ContentType = "application/json";

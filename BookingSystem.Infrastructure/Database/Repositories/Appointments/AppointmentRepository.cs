@@ -17,4 +17,5 @@ public class AppointmentRepository : IAppointmentRepository
             && a.StartDateTime.Date == date.ToDateTime(TimeOnly.MinValue).Date
             && !excludeStatuses.Contains(a.Status)).ToListAsync();
     }
+    public void Delete(Appointment appointment) => _ctx.Appointments.Remove(appointment);
 }

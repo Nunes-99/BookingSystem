@@ -10,6 +10,8 @@ public class ConsultarListaClientsUseCase : IConsultarListaClientsUseCase
     public ConsultarListaClientsUseCase(IClientOperation op) { _op = op; }
     public async Task<PagedResultViewModel<ClientViewModel>> Execute(string? search, int page, int pageSize)
     {
+        page = Math.Max(1, page);
+        pageSize = Math.Clamp(pageSize, 1, 100);
         var r = await _op.GetAll(search, page, pageSize);
         return new PagedResultViewModel<ClientViewModel> { Items = r.Items.Select(c => new ClientViewModel { Id=c.Id, Name=c.Name, Email=c.Email, Phone=c.Phone, IsActive=c.IsActive }).ToList(), TotalCount=r.TotalCount, CurrentPage=r.CurrentPage, TotalPages=r.TotalPages };
     }

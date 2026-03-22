@@ -32,6 +32,8 @@ public class Professional
         Validar();
     }
 
+    public void Deactivate() => IsActive = false;
+
     private void Validar()
     {
         if (string.IsNullOrWhiteSpace(Name))
